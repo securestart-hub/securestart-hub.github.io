@@ -324,3 +324,13 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);margin-top:32px;padding-
   .post-nav{grid-template-columns:minmax(0,1fr)}
   .post-nav a.next{grid-column:auto}
 }
+
+.channels{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.rail-empty{color:#c9d3e6}
+.about-card{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:#030b1a;color:#fff}
+.about-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;opacity:.55}
+.about-over{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:18px;padding:clamp(22px,4vw,36px);background:linear-gradient(transparent 20%,rgba(3,11,26,.92) 75%)}
+.about-over .eyebrow{align-self:flex-start;background:rgba(255,255,255,.12);color:#fff}
+.about-over .big b{display:block;font-size:clamp(34px,4vw,46px);font-weight:600;line-height:1;color:var(--gold-2)}
+.about-over .big span{font-size:15px;color:#c9d3e6}
+@media(max-width:960px){.about-card{aspect-ratio:4/3}}
