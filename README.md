@@ -36,7 +36,6 @@
 
 | ไฟล์ที่วางทับ | ขนาดแนะนำ | ใช้ที่ไหน |
 |---|---|---|
-| `assets/img/profile.jpg` | 800 × 1000 px | ส่วน "เกี่ยวกับ" แล้วแก้ `index.html` เปลี่ยน `portrait-placeholder.svg` เป็น `profile.jpg` |
 | `assets/img/hero-cyber.jpg` | 1600 × 1000 px โล่อยู่ฝั่งขวา | ภาพหัวเว็บ |
 | `assets/img/og.jpg` | 1200 × 630 px | ภาพตอนแชร์ลิงก์ลง LINE / Facebook |
 | `assets/img/blog/*.jpg` | 1600 × 900 px | รูปปกบทความ |
