@@ -1,0 +1,38 @@
+name: Update YouTube Shorts
+
+on:
+  schedule:
+    - cron: "17 23 * * *"   # every day 06:17 Bangkok time
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-shorts
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Fetch latest videos
+        run: python3 -I scripts/update_shorts.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/shorts.json assets/img/shorts
+          if git diff --cached --quiet; then
+            echo "No new videos"
+          else
+            git commit -m "Update YouTube Shorts list"
+            git push
+          fi
