@@ -1,0 +1,16 @@
+title: SecureStart
+description: ที่ปรึกษา PDPA, Cybersecurity, ISO/IEC 27001 และผู้ตรวจสอบอิสระ อช.3 / อว.3 สำหรับธุรกิจไทย
+lang: th
+author: นภณัฐ พุ่มแก้ว
+url: "https://securestart-hub.github.io"
+baseurl: ""
+permalink: /blog/:year/:month/:title/
+timezone: Asia/Bangkok
+markdown: kramdown
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+exclude:
+  - README.md
+  - index_original.html

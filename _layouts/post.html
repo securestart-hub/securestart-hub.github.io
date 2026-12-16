@@ -1,0 +1,17 @@
+---
+layout: base
+---
+{% assign months = "มกราคม,กุมภาพันธ์,มีนาคม,เมษายน,พฤษภาคม,มิถุนายน,กรกฎาคม,สิงหาคม,กันยายน,ตุลาคม,พฤศจิกายน,ธันวาคม" | split: "," %}
+{% assign mi = page.date | date: "%-m" | minus: 1 %}
+{% assign by = page.date | date: "%Y" | plus: 543 %}
+<article>
+  <h1>{{ page.title }}</h1>
+  <div class="meta">{{ page.date | date: "%-d" }} {{ months[mi] }} {{ by }} · โดย นภณัฐ พุ่มแก้ว</div>
+  {{ content }}
+</article>
+<div class="cta">
+  <strong>อยากให้ช่วยเช็กธุรกิจของคุณ?</strong>
+  <p>เริ่มจากเช็กฟรี ดิฉันจะบอกจุดที่ควรแก้ก่อน ไม่มีค่าใช้จ่าย</p>
+  <a class="btn" href="{{ '/' | relative_url }}#contact">ดูช่องทางติดต่อ</a>
+</div>
+<p><a href="{{ '/blog/' | relative_url }}">← บทความทั้งหมด</a></p>
