@@ -1,236 +1,272 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SecureStart ที่ปรึกษาความปลอดภัย</title>
-<meta name="description" content="SecureStart โดย นภณัฐ พุ่มแก้ว ที่ปรึกษา PDPA, Cybersecurity, ISO/IEC 27001 และผู้ตรวจสอบอิสระ อช.3 / อว.3 ประสบการณ์มากกว่า 10 ปี">
-<link rel="icon" href="favicon.png">
-<style>
-/* VOICE: calm, expert, plain Thai; reassuring to SME owners, credible to insurers.
-   IDEA: a sealed dossier - documents held safely behind the SecureStart keyhole shield.
-   PICTURE: large shield with keyhole over stacked policy sheets, gold seal and check marks.
-   COLOUR and TYPE: brand navy #0B2A5B dominant, gold #C9A24B accent, white ground; system Thai fonts only (no outside requests).
-   LAYOUT: navy hero band with picture, white service columns, navy about band, quiet footer. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1626);--soft:light-dark(#f3f5f9,#121e33);--ink:light-dark(#14213a,#e8edf6);--mut:light-dark(#4d5b73,#a9b5c9);--line:light-dark(#dfe4ec,#24324d);--navy:#0B2A5B;--gold:#C9A24B;--card:light-dark(#ffffff,#15233b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Sukhumvit Set","Noto Sans Thai","Leelawadee UI",Tahoma,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.wrap{max-width:1180px;margin:0 auto}
-.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
-h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
-h2{font-size:clamp(26px,3.4vw,36px)}
-h3{font-size:19px}
-p{margin:.6em 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid transparent}
-.btn.gold{background:var(--gold);color:#0B2A5B}
-.btn.line{border-color:rgba(255,255,255,.6);color:#fff}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-/* nav */
-nav{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
-nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;margin-right:auto}
-.brand img{width:36px;height:36px;border-radius:8px;background:#fff}
-nav .links{display:flex;gap:18px;flex-wrap:wrap}
-nav .links a{text-decoration:none;opacity:.9;font-size:15px;padding:8px 0}
-nav .btn{min-height:40px;padding:6px 16px}
-/* hero */
-.hero{background:var(--navy);color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(32px,4.6vw,50px);line-height:1.12}
-.hero h1 span{color:var(--gold)}
-.hero .lead{font-size:18px;color:#d7deeb;max-width:34em}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.certs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-.certs span{font-size:13px;border:1px solid rgba(201,162,75,.55);color:#f1e3bf;padding:4px 10px;border-radius:999px;white-space:nowrap}
-.art svg{width:100%;height:auto;display:block}
-/* services */
-.svc{background:var(--bg)}
-.intro{max-width:44em;color:var(--mut)}
-.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
-.grp{background:var(--soft);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px}
-.grp header p{color:var(--mut);margin:.3em 0 0;font-size:15px}
-.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--navy);background:light-dark(#e8edf6,#c9a24b);padding:2px 10px;border-radius:6px;margin-bottom:8px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.item h3{font-size:17px}
-.item p{font-size:15px;color:var(--mut);margin:.35em 0}
-.item .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
-.price{font-weight:800;color:light-dark(#0B2A5B,#e9cf8f);white-space:nowrap}
-.free{font-size:13px;font-weight:700;color:light-dark(#8a6416,#e9cf8f);white-space:nowrap}
-.item a{font-size:14px;font-weight:700;text-decoration:none;color:light-dark(#0B2A5B,#e9cf8f);white-space:nowrap}
-/* steps */
-.steps{background:var(--soft)}
-.steplist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px;padding:0;list-style:none;counter-reset:s}
-.steplist li{counter-increment:s;background:var(--card);border-radius:14px;padding:22px;border:1px solid var(--line)}
-.steplist li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:800;font-size:18px;margin-bottom:12px}
-.steplist p{color:var(--mut);font-size:15px}
-/* freebies */
-.fb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
-.fb div{border:1px dashed var(--gold);border-radius:12px;padding:16px}
-.fb b{display:block;margin-bottom:4px}
-.fb span{font-size:14px;color:var(--mut)}
-/* about */
-.about{background:var(--navy);color:#fff}
-.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
-.about p{color:#d7deeb}
-.about h3{color:var(--gold);margin-top:20px}
-.about ul{padding-left:1.2em;margin:.5em 0;color:#e6ebf4}
-.about li{margin:.3em 0}
-.ref{background:rgba(255,255,255,.06);border-left:3px solid var(--gold);border-radius:8px;padding:14px 16px;margin-top:12px}
-.ref b{color:#fff}
-/* contact */
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:center}
-.cbox{background:var(--soft);border-radius:16px;padding:24px}
-.cbox .btn{width:100%;margin-top:10px}
-.cbox .btn.gold{background:var(--navy);color:#fff}
-.note{font-size:13px;color:var(--mut)}
-footer{border-top:1px solid var(--line);padding:22px max(5vw,16px);font-size:14px;color:var(--mut)}
-footer .wrap{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap}
-@media(max-width:900px){.groups{grid-template-columns:minmax(0,1fr)}.fb{grid-template-columns:repeat(2,minmax(0,1fr))}.about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-width:420px;margin:0 auto;order:2}.steplist{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
-@media(max-width:480px){.fb{grid-template-columns:minmax(0,1fr)}}
-</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- ลิงก์ Fastwork ตั้งค่าที่ไฟล์ _config.yml (fastwork_url) ที่เดียว -->
+<meta name="fastwork-url" content="{{ site.fastwork_url }}">
+<title>SecureStart | ที่ปรึกษา PDPA, Cybersecurity และ ISO 27001</title>
+<meta name="description" content="SecureStart โดย นภณัฐ พุ่มแก้ว ที่ปรึกษา PDPA, Cybersecurity, ISO/IEC 27001 และผู้ตรวจสอบอิสระ อช.3 / อว.3 ประสบการณ์มากกว่า 10 ปี คุยก่อนจ้างฟรี">
+<meta property="og:title" content="SecureStart | ที่ปรึกษาความปลอดภัยสำหรับธุรกิจไทย">
+<meta property="og:description" content="PDPA, Cybersecurity, ISO/IEC 27001 และตรวจรับรอง อช.3 / อว.3 คุยก่อนจ้างฟรี">
+<meta property="og:image" content="{{ site.url }}/assets/img/og.jpg">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preload" href="assets/fonts/anuphan-thai-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="alternate" type="application/atom+xml" title="SecureStart บทความ" href="feed.xml">
 </head>
 <body>
-<nav aria-label="เมนูหลัก"><div class="wrap">
-  <a class="brand" href="#top"><img src="logo.png" alt="" width="36" height="36">SecureStart</a>
-  <div class="links"><a href="#services">บริการ</a><a href="#how">ขั้นตอน</a><a href="#free">ของฟรี</a><a href="#about">เกี่ยวกับ</a><a href="#contact">ติดต่อ</a><a href="blog/">บทความ</a></div>
-  <a class="btn gold js-fw" href="#contact">เช็กฟรี</a>
+
+<nav class="nav" aria-label="เมนูหลัก"><div class="wrap">
+  <a class="brand" href="#top"><img src="assets/img/logo.png" alt="" width="34" height="34">SecureStart</a>
+  <div class="links"><a href="#services">บริการ</a><a href="#how">ขั้นตอน</a><a href="#shorts">คลิป</a><a href="blog/">บทความ</a><a href="#about">เกี่ยวกับ</a></div>
+  <a class="btn btn-gold js-fw" href="#contact">ทักแชท</a>
 </div></nav>
 
-<header class="band hero" id="top"><div class="wrap">
-  <div>
-    <h1>ดูแลข้อมูลลูกค้าและระบบของคุณ <span>ให้ปลอดภัยและถูกกฎหมาย</span></h1>
-    <p class="lead">ที่ปรึกษาด้าน PDPA, Cybersecurity และ ISO/IEC 27001 และผู้ตรวจสอบอิสระระบบเสนอขายประกันภัยออนไลน์ (อช.3 / อว.3) ประสบการณ์มากกว่า 10 ปี อธิบายด้วยภาษาที่เข้าใจง่าย ทำตามได้จริง</p>
-    <div class="cta"><a class="btn gold js-fw" href="#contact">เริ่มจากเช็กฟรี</a><a class="btn line" href="#services">ดูบริการทั้งหมด</a></div>
-    <div class="certs" aria-label="ใบรับรองวิชาชีพ"><span>CISSP</span><span>CISA</span><span>CISM</span><span>ISO/IEC 27001 Lead Auditor</span><span>CDPO</span><span>CIPT</span><span>CCSK</span></div>
-  </div>
-  <div class="art" aria-hidden="true">
-    <svg viewBox="0 0 480 420">
-      <defs>
-        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b4689"/><stop offset="1" stop-color="#0a2149"/></linearGradient>
-        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5c57c"/><stop offset="1" stop-color="#b48a32"/></linearGradient>
-        <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#C9A24B" stop-opacity=".35"/><stop offset="1" stop-color="#C9A24B" stop-opacity="0"/></radialGradient>
-        <g id="sheet"><rect width="200" height="250" rx="12" fill="#fff"/><rect x="24" y="34" width="110" height="12" rx="6" fill="#0B2A5B" opacity=".85"/><rect x="24" y="66" width="150" height="8" rx="4" fill="#c7cfdd"/><rect x="24" y="86" width="140" height="8" rx="4" fill="#c7cfdd"/><rect x="24" y="106" width="152" height="8" rx="4" fill="#c7cfdd"/><rect x="24" y="126" width="120" height="8" rx="4" fill="#c7cfdd"/><rect x="24" y="158" width="150" height="8" rx="4" fill="#c7cfdd"/><rect x="24" y="178" width="96" height="8" rx="4" fill="#c7cfdd"/></g>
-      </defs>
-      <circle cx="250" cy="210" r="200" fill="url(#glow)"/>
-      <g transform="translate(150 70) rotate(8 100 125)" opacity=".55"><use href="#sheet"/></g>
-      <g transform="translate(120 80) rotate(-4 100 125)" opacity=".8"><use href="#sheet"/></g>
-      <g transform="translate(96 92)"><use href="#sheet"/>
-        <g transform="translate(24 206)"><circle cx="10" cy="10" r="10" fill="#2f9e6b"/><path d="M5 10l4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="28" y="6" width="80" height="8" rx="4" fill="#c7cfdd"/></g>
-      </g>
-      <g transform="translate(230 150)">
-        <ellipse cx="90" cy="236" rx="80" ry="12" fill="#000" opacity=".25"/>
-        <path d="M90 0 L176 34 V110 C176 170 136 206 90 228 C44 206 4 170 4 110 V34 Z" fill="url(#g1)" stroke="#C9A24B" stroke-width="5"/>
-        <path d="M90 14 L162 43 V110 C162 160 128 192 90 212" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3"/>
-        <circle cx="90" cy="96" r="24" fill="#fff"/>
-        <path d="M78 110 L102 110 L110 160 L70 160 Z" fill="#fff"/>
-        <path d="M84 90 L84 114 L100 102 Z" fill="#0B2A5B"/>
-      </g>
-      <g transform="translate(372 108)"><circle r="30" fill="url(#g2)"/><circle r="22" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><path d="M-10 0l7 7 13-15" stroke="#0B2A5B" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
-    </svg>
+<header class="hero" id="top">
+  <img class="hero-bg" src="assets/img/hero-cyber.jpg" alt="" width="1600" height="1000" fetchpriority="high">
+  <div class="wrap">
+  <div class="hero-text">
+    <h1><span class="nw">ข้อมูลไม่รั่ว</span> <span class="nw">ระบบไม่โดนแฮก</span><br><span class="gold"><span class="nw">PDPA ครบ</span> <span class="nw">จบในที่เดียว</span></span></h1>
+    <p class="lead">ดิฉันช่วยธุรกิจไทยทำเรื่อง PDPA และความปลอดภัยไซเบอร์ให้เรียบร้อย ตั้งแต่ร้านออนไลน์เล็ก ๆ ไปจนถึงบริษัทประกันที่ต้องยื่น คปภ. ไม่ต้องมีทีม IT ของตัวเองก็ทำได้</p>
+    <div class="cta"><a class="btn btn-gold js-fw" href="#contact">ทักมาคุยก่อน ฟรี</a><a class="btn btn-ghost" href="#services">ดูบริการและราคา</a></div>
+    <div class="stats">
+      <div><b>10+</b><span>ปีในงานนี้</span></div>
+      <div><b>11</b><span>ใบรับรองวิชาชีพ</span></div>
+      <div><b>10</b><span>บริการใน Fastwork</span></div>
+      <div><b>0 ฿</b><span>คุยก่อนจ้าง</span></div>
+    </div>
   </div>
 </div></header>
 
-<section class="band svc" id="services"><div class="wrap">
-  <h2>บริการ</h2>
-  <p class="intro">เลือกตามขนาดและความต้องการของธุรกิจ ทุกบริการเริ่มจากการเช็กหรือคุยฟรีก่อน ราคาเป็นราคาเริ่มต้น ขึ้นกับขอบเขตงานจริง</p>
-  <div class="groups" id="groups"></div>
-</div></section>
+<section class="feature-row" aria-label="บริการเด่น"><div class="wrap"><div class="grid">
+  <article class="fcard">
+    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14l2 2 4-4"/></svg></div>
+    <h3>เอกสาร PDPA ร้าน SME</h3>
+    <p>Privacy Notice, Cookie Policy, ข้อความขอความยินยอม เขียนให้ตรงกับธุรกิจคุณ ไม่ใช่ก๊อปแม่แบบ</p>
+    <a href="#svc-sme">เริ่ม ฿3,900 →</a>
+  </article>
+  <article class="fcard dark">
+    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+    <h3>กันโดนแฮก กันอีเมลปลอม</h3>
+    <p>เช็กร้านและอีเมลบริษัทว่ารูรั่วอยู่ตรงไหน ได้รายการที่ต้องแก้เรียงตามความเร่งด่วน</p>
+    <a href="#svc-sme">เริ่ม ฿3,900 →</a>
+  </article>
+  <article class="fcard">
+    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5 7 21l5-3 5 3-1.5-8.5"/></svg></div>
+    <h3>ตรวจรับรอง อช.3 / อว.3</h3>
+    <p>ผู้ตรวจสอบอิสระ CISA, CISSP สำหรับบริษัทประกัน นายหน้า และตัวแทนที่ขายประกันออนไลน์</p>
+    <a href="#svc-ins">เริ่ม ฿30,000 →</a>
+  </article>
+</div></div></section>
 
-<section class="band steps" id="how"><div class="wrap">
-  <h2>ทำงานด้วยกันอย่างไร</h2>
-  <ol class="steplist">
-    <li><h3>ทักมาเช็กฟรี</h3><p>เล่าธุรกิจและสิ่งที่กังวล หรือส่งลิงก์เว็บไซต์มา ดิฉันจะบอกจุดที่ควรแก้ก่อนโดยไม่มีค่าใช้จ่าย</p></li>
-    <li><h3>รับขอบเขตและราคา</h3><p>ได้ใบเสนอราคาที่บอกชัดว่าได้อะไร ใช้เวลากี่วัน ต้องใช้ใครจากฝั่งคุณ และอะไรที่ไม่รวม</p></li>
-    <li><h3>ส่งมอบพร้อมวิธีใช้</h3><p>ได้เอกสารที่แก้ไขเองได้ พร้อม Checklist วิธีนำไปใช้ และปรับแก้ได้ตามรอบที่ตกลง</p></li>
-  </ol>
-</div></section>
-
-<section class="band" id="free"><div class="wrap">
-  <h2>ของฟรีที่ขอรับได้</h2>
-  <p class="intro">ใช้เช็กความพร้อมของธุรกิจด้วยตัวเองก่อน แจ้งชื่อเอกสารที่ต้องการเมื่อทักมา</p>
-  <div class="fb">
-    <div><b>แบบเช็กความปลอดภัย 10 ข้อ</b><span>ตอบใน 5 นาที รู้จุดเสี่ยง 3 อันดับแรกของร้าน</span></div>
-    <div><b>แบบทดสอบ PDPA 10 ข้อ</b><span>ให้พนักงานลองทำ ดูว่าทีมควรเริ่มเรียนเรื่องไหน</span></div>
-    <div><b>ประเมินความพร้อม ISO 27001</b><span>10 คำถาม บอกระยะห่างจากการขอใบรับรอง</span></div>
-    <div><b>รายการเอกสาร อช.3 / อว.3</b><span>เตรียมตัวก่อนตรวจรับรองระบบขายประกันออนไลน์</span></div>
-  </div>
-</div></section>
-
-<section class="band about" id="about"><div class="wrap">
+<section class="sec"><div class="wrap split">
+  <div class="art"><img src="assets/img/why-desk.svg" alt="" width="500" height="400"></div>
   <div>
-    <h2>นภณัฐ พุ่มแก้ว</h2>
-    <p>ที่ปรึกษาด้าน GRC, Cybersecurity และ Data Privacy ประสบการณ์มากกว่า 10 ปี ทั้งงานตรวจสอบระบบสารสนเทศ วางระบบ ISO/IEC 27001 การคุ้มครองข้อมูลส่วนบุคคล และวิทยากรอบรมให้องค์กร</p>
-    <p>SecureStart ให้บริการในนามบุคคลธรรมดา เน้นงานที่ธุรกิจขนาดเล็กและกลางนำไปใช้ได้ทันที โดยไม่ต้องมีทีม IT Security ของตัวเอง</p>
-    <h3>ผลงานด้านประกันภัย (ไม่เปิดเผยชื่อลูกค้า)</h3>
-    <div class="ref"><b>บริษัทประกันวินาศภัย (บริษัทมหาชน)</b><br>ตรวจสอบระบบเทคโนโลยีสารสนเทศเพื่อประกอบแบบ อว. ตามเกณฑ์การบริหารความเสี่ยงด้านเทคโนโลยีสารสนเทศของ คปภ.</div>
-  </div>
-  <div>
-    <h3>ใบรับรองวิชาชีพ</h3>
-    <ul>
-      <li>CISA, CISM (ISACA)</li>
-      <li>CISSP (ISC2)</li>
-      <li>IRCA ISO/IEC 27001 Lead Auditor, PECB ISO/IEC 27001 Lead Implementer</li>
-      <li>PECB Certified Data Protection Officer, PECB ISO/IEC 27701</li>
-      <li>IAPP CIPT</li>
-      <li>CCSK, CDMP</li>
-      <li>PECB Certified Trainer</li>
+    <span class="eyebrow">ทำไมต้อง SecureStart</span>
+    <h2><span class="thin">ทำเท่าที่</span>จำเป็น<br><span class="thin">แต่ทำให้</span>ใช้ได้จริง</h2>
+    <p class="lead">เรื่องความปลอดภัยไม่จำเป็นต้องแพง ดิฉันจะดูก่อนว่าธุรกิจคุณเสี่ยงตรงไหนมากที่สุด แล้วทำตรงนั้นก่อน ส่งงานเป็นไฟล์ที่ทีมคุณเอาไปใช้ต่อเองได้</p>
+    <ul class="points">
+      <li><span class="n">1</span><div><b>ไม่ขายเกินความจำเป็น</b><span>เริ่มจากแพ็กเกจเล็ก ถ้าอยากทำต่อค่อยอัปเกรด หลายบริการหักค่าแพ็กเกจแรกคืนให้</span></div></li>
+      <li><span class="n">2</span><div><b>อ่านแล้วเข้าใจ</b><span>อธิบายเป็นภาษาบ้าน ๆ มี Checklist บอกว่าต้องทำอะไรต่อ</span></div></li>
+      <li><span class="n">3</span><div><b>มาตรฐานระดับองค์กร</b><span>อ้างอิง PDPA, ISO/IEC 27001, NIST CSF และเกณฑ์ของ คปภ.</span></div></li>
     </ul>
   </div>
 </div></section>
 
-<section class="band contact" id="contact"><div class="wrap">
-  <div>
-    <h2>เริ่มจากเช็กฟรี</h2>
-    <p class="intro">ทักมาทาง Fastwork ได้ทุกบริการ ชำระเงินผ่านระบบของ Fastwork ซึ่งถือเงินไว้จนคุณได้รับงาน หรือส่งอีเมลมาสอบถามก่อนก็ได้</p>
+<section class="sec svc" id="services"><div class="wrap">
+  <div class="head">
+    <div><span class="eyebrow">บริการและราคา</span><h2>เลือกตาม<span class="thin">ขนาดธุรกิจ</span></h2></div>
+    <p class="lead">ราคาเดียวกับใน Fastwork จ้างและจ่ายเงินผ่าน Fastwork ทุกงาน เงินจะถูกพักไว้จนคุณได้รับงาน</p>
   </div>
-  <div class="cbox">
-    <a class="btn gold js-fw" href="#contact">ทักแชทใน Fastwork</a>
-    <p class="note" id="mailrow" hidden>อีเมล: <a id="mail" href="#"></a></p>
-    <p class="note">ตอบกลับภายใน 1 วันทำการ</p>
+
+  <div class="promo-band" role="note">
+    <b>เริ่มเล็กก่อน แล้วค่อยอัปเกรด</b>
+    <span>จ้างแพ็กเกจเริ่มต้นไปก่อน ถ้าอัปเกรดภายในเวลาที่กำหนด หักค่าแพ็กเกจแรกคืนเต็มจำนวน ดูเงื่อนไขในแต่ละบริการ</span>
+  </div>
+
+  <div class="groups">
+    <div class="group" id="svc-sme">
+      <h3>ร้านค้าและ SME</h3>
+      <div class="cards">
+        <article class="scard">
+          <h4>PDPA Document Pack</h4>
+          <p>เอกสาร PDPA สำหรับลูกค้าและเว็บไซต์ ใช้ได้ทั้งร้านออนไลน์และบริษัท</p>
+          <ul class="pk"><li><span>Starter · 7 วัน</span><b>฿3,900</b></li><li><span>Document Pack · 18 วัน</span><b>฿12,900</b></li><li><span>Premium · 25 วัน</span><b>฿24,900</b></li></ul>
+          <div class="row"><span class="price">เริ่มต้น ฿3,900</span><a href="https://fastwork.co/user/jshdgcw1/cybersecurity-69028748" target="_blank" rel="noopener noreferrer">ดูใน Fastwork ↗</a></div>
+        </article>
+        <article class="scard">
+          <h4>SecureStart for SME</h4>
+          <p>เช็ก 30 จุดเสี่ยงโดนแฮกและข้อมูลรั่ว ได้ 5 เรื่องที่ต้องแก้ด่วนพร้อมแผน 30 วัน</p>
+          <ul class="pk"><li><span>Health Check · 7 วัน</span><b>฿3,900</b></li><li><span>Essentials · 30 วัน</span><b>฿24,000</b></li><li><span>Complete · 60 วัน</span><b>฿45,000</b></li></ul>
+          <p class="promo">อัปเกรดภายใน 30 วัน หักค่า Health Check คืนเต็มจำนวน</p>
+          <div class="row"><span class="price">เริ่มต้น ฿3,900</span><a href="https://fastwork.co/user/jshdgcw1/cybersecurity-72368601" target="_blank" rel="noopener noreferrer">ดูใน Fastwork ↗</a></div>
+        </article>
+        <article class="scard">
+          <h4>เช็กความปลอดภัย Microsoft 365 / Google Workspace</h4>
+          <p>กันอีเมลบริษัทโดนแฮก ตรวจ MFA, SPF/DKIM/DMARC และการแชร์ไฟล์ออกนอกบริษัท</p>
+          <ul class="pk"><li><span>Quick Check · ไม่เกิน 25 คน</span><b>฿3,900</b></li><li><span>Full Assessment · ไม่เกิน 100 คน</span><b>฿8,900</b></li><li><span>ตรวจ + ช่วยตั้งค่า</span><b>฿19,999</b></li></ul>
+          <p class="promo">อัปเกรดภายใน 30 วัน หักค่า Quick Check คืน</p>
+          <div class="row"><span class="price">เริ่มต้น ฿3,900</span><a href="https://fastwork.co/user/jshdgcw1/cybersecurity-16112609" target="_blank" rel="noopener noreferrer">ดูใน Fastwork ↗</a></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="group" id="svc-org">
+      <h3>องค์กรและโรงงาน</h3>
+      <div class="cards">
+        <article class="scard">
+          <h4>ที่ปรึกษา ISO/IEC 27001:2022</h4>
+          <p>โดย Lead Auditor + Lead Implementer ตั้งแต่ประเมินความพร้อมจนผ่านการตรวจรับรอง</p>
+          <ul class="pk"><li><span>Readiness Call 1 ชม.</span><b>฿2,500</b></li><li><span>Gap Analysis</span><b>฿19,990</b></li><li><span>Pre-certification Check</span><b>฿35,000</b></li><li><span>วางระบบทั้งหมด</span><b>฿250,000+</b></li></ul>
+          <p class="promo">ค่า Readiness Call หักคืนเมื่อจ้างแพ็กเกจใหญ่ · จ้างวางระบบภายใน 60 วัน หักค่า Gap Analysis คืน</p>
+          <div class="row"><span class="price">เริ่มต้น ฿2,500</span><a href="https://fastwork.co/user/jshdgcw1/web-programming-other-84946030" target="_blank" rel="noopener noreferrer">ดูใน Fastwork ↗</a></div>
+        </article>
+        <article class="scard">
+          <h4>Internal Audit ISO/IEC 27001</h4>
+          <p>ตรวจภายในครบ Clause 4–10 และ Annex A 93 ข้อ รายงานแยก Major, Minor, OFI ส่งภายใน 14 วันทำการ</p>
+          <p class="promo">ส่งขอบเขตระบบ จำนวนคน และวันที่อยากให้ตรวจมา ประเมินราคาให้ฟรี</p>
+          <div class="row"><span class="price">เริ่มต้น ฿15,000</span><a href="https://fastwork.co/user/jshdgcw1/cybersecurity-55356329" target="_blank" rel="noopener noreferrer">ดูใน Fastwork ↗</a></div>
+        </article>
+        <article class="scard">
+          <h4>ประเมินความพร้อมไซเบอร์ NIST CSF 2.0 (IT/OT)</h4>
+          <p>สำหรับองค์กรและโรงงาน ได้คะแนนความพร้อม 6 ด้าน 10 ความเสี่ยงที่ต้องแก้ก่อน และ Roadmap</p>
+          <ul class="pk"><li><span>Quick · 10 วัน</span><b>฿45,000</b></li><li><span>Standard IT/OT · 28 วัน</span><b>฿150,000</b></li><li><span>Multi-site / OT Deep Dive</span><b>฿250,000+</b></li></ul>
+          <p class="promo">อัปเกรดเป็น Standard ภายใน 60 วัน หัก ฿45,000 คืนเต็ม</p>
+          <div class="row"><span class="price">เริ่มต้น ฿45,000</span><a href="https://fastwork.co/user/jshdgcw1/cybersecurity-26900578" target="_blank" rel="noopener noreferrer">ดูใน Fastwork ↗</a></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="group" id="svc-train">
+      <h3>อบรมพนักงาน</h3>
+      <div class="cards">
+        <article class="scard">
+          <h4>อบรม PDPA ประจำปี</h4>
+          <p>3 ชั่วโมง มีเกม มี Pre/Post-test และ e-Certificate รายคน ลดข้อมูลรั่วจากความพลาดของพนักงาน</p>
+          <ul class="pk"><li><span>ออนไลน์ ไม่เกิน 50 คน</span><b>฿5,000</b></li><li><span>ออนไลน์ 51–150 คน</span><b>฿9,000</b></li><li><span>ที่บริษัท ไม่เกิน 50 คน</span><b>฿18,000</b></li><li><span>ที่บริษัท 51–100 คน</span><b>฿30,000</b></li></ul>
+          <div class="row"><span class="price">เริ่มต้น ฿5,000</span><a href="https://fastwork.co/user/jshdgcw1/training-speaker-40282530" target="_blank" rel="noopener noreferrer">ดูใน Fastwork ↗</a></div>
+        </article>
+        <article class="scard">
+          <h4>อบรม Cybersecurity & PDPA</h4>
+          <p>วิทยากร CISSP/CISA ยกตัวอย่างให้ตรงธุรกิจคุณ มี Workshop และรายงานผลสอบใช้เป็นหลักฐาน ISO ข้อ 7.2 ได้</p>
+          <ul class="pk"><li><span>ออนไลน์ ไม่เกิน 20 คน</span><b>฿5,000</b></li><li><span>ที่บริษัท ไม่เกิน 20 คน</span><b>฿8,999</b></li><li><span>ที่บริษัท ไม่เกิน 40 คน</span><b>฿15,999</b></li></ul>
+          <p class="promo">ทักมาขอตัวอย่างสไลด์ และใบเสนอราคาไว้เสนอหัวหน้าได้ฟรี</p>
+          <div class="row"><span class="price">เริ่มต้น ฿5,000</span><a href="https://fastwork.co/user/jshdgcw1/training-speaker-91133171" target="_blank" rel="noopener noreferrer">ดูใน Fastwork ↗</a></div>
+        </article>
+        <article class="scard">
+          <h4>AI Governance & Safety</h4>
+          <p>Workshop 3 ชั่วโมง ใช้ AI ทำงานยังไงไม่ให้ข้อมูลบริษัทหลุด และไม่ขัด PDPA ไม่เกิน 30 คนต่อรุ่น</p>
+          <p class="promo">แถมร่างนโยบายการใช้ AI ในองค์กร เอาไปปรับใช้ได้เลย</p>
+          <div class="row"><span class="price">เริ่มต้น ฿5,500</span><a href="https://fastwork.co/user/jshdgcw1/ai-course-43534641" target="_blank" rel="noopener noreferrer">ดูใน Fastwork ↗</a></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="group" id="svc-ins">
+      <h3>ธุรกิจประกันภัย <small>อช.3 / อว.3 ยื่น คปภ.</small></h3>
+      <div class="cards">
+        <article class="scard">
+          <h4>Pre-audit เช็กความพร้อมก่อนตรวจจริง</h4>
+          <p>รู้ก่อนว่าระบบและเอกสารยังขาดอะไร ได้รายการที่ต้องแก้ก่อนวันตรวจ ใช้เวลา 10 วัน</p>
+          <p class="promo">จ้างตรวจรับรองภายใน 60 วัน หักค่า Pre-audit คืน</p>
+          <div class="row"><span class="price">฿30,000</span><a href="https://fastwork.co/user/jshdgcw1/cybersecurity-71209986" target="_blank" rel="noopener noreferrer">ดูใน Fastwork ↗</a></div>
+        </article>
+        <article class="scard">
+          <h4>ตรวจรับรอง อช.3 / อว.3 นายหน้า / ตัวแทน</h4>
+          <p>ตรวจตามเกณฑ์แบบเข้ม ออกหนังสือรับรองเมื่อผ่านเกณฑ์ พร้อมรายการเอกสารแนบยื่น คปภ. ใช้เวลา 21 วัน</p>
+          <p class="promo">แก้แล้วตรวจซ้ำฟรี 1 ครั้งภายใน 60 วัน</p>
+          <div class="row"><span class="price">฿100,000</span><a href="https://fastwork.co/user/jshdgcw1/cybersecurity-71209986" target="_blank" rel="noopener noreferrer">ดูใน Fastwork ↗</a></div>
+        </article>
+        <article class="scard">
+          <h4>ตรวจรับรอง อช.3 / อว.3 บริษัทประกันภัย</h4>
+          <p>ทุกอย่างในแพ็กเกจนายหน้า เพิ่ม Control walkthrough สรุปผู้บริหาร และนำเสนอผลต่อผู้บริหาร ใช้เวลา 30 วัน</p>
+          <p class="promo">แก้แล้วตรวจซ้ำฟรี 1 ครั้งภายใน 60 วัน</p>
+          <div class="row"><span class="price">฿150,000</span><a href="https://fastwork.co/user/jshdgcw1/cybersecurity-71209986" target="_blank" rel="noopener noreferrer">ดูใน Fastwork ↗</a></div>
+        </article>
+      </div>
+      <p class="fine">ราคาตรวจรับรองคิดต่อ 1 ระบบหรือแอป เพิ่มแอปละ ฿10,000 ไม่รวมค่าธรรมเนียมยื่น คปภ. หนังสือรับรองออกให้เมื่อผ่านเกณฑ์เท่านั้น</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="how"><div class="wrap">
+  <span class="eyebrow">จ้างงานยังไง</span>
+  <h2>ง่าย ๆ <span class="thin">แค่ 3 ขั้น</span></h2>
+  <ol class="steps">
+    <li><h3>ทักแชทใน Fastwork</h3><p>เล่าว่าทำธุรกิจอะไร กังวลเรื่องไหน ดิฉันจะแนะนำแพ็กเกจที่พอดีให้ ยังไม่เสียเงิน</p></li>
+    <li><h3>รับใบเสนอราคา</h3><p>เขียนชัดว่าได้อะไร กี่วันเสร็จ ต้องใช้ใครจากฝั่งคุณบ้าง และอะไรที่ไม่รวม จะเซ็น NDA ก่อนเริ่มก็ได้</p></li>
+    <li><h3>รับงาน พร้อมวิธีใช้</h3><p>ได้ไฟล์ Word กับ PDF ที่แก้เองได้ มี Checklist บอกขั้นต่อไป และแก้ได้ตามรอบที่ตกลงกัน</p></li>
+  </ol>
+</div></section>
+
+<section class="sec shorts" id="shorts"><div class="wrap">
+  <div class="head">
+    <div><span class="eyebrow">คลิปสั้น</span><h2>รู้ทัน<span class="thin">มุกมิจฉาชีพ</span></h2><p class="lead">คลิปสั้นจากช่อง SecureStart TH เล่าเรื่องที่เจ้าของร้านเจอจริง ลงคลิปใหม่ทุกสัปดาห์</p></div>
+    <div class="rail-ctl"><button type="button" data-rail="prev" aria-label="เลื่อนไปทางซ้าย">‹</button><button type="button" data-rail="next" aria-label="เลื่อนไปทางขวา">›</button></div>
+  </div>
+  <div class="rail" id="shorts-rail" aria-label="คลิป YouTube Shorts"></div>
+  <p class="rail-empty" id="shorts-empty"><a class="btn btn-gold" href="https://www.youtube.com/@SecureStartTH" target="_blank" rel="noopener noreferrer">ดูคลิปทั้งหมดบน YouTube</a></p>
+  <p class="privacy-note">คลิปจะเชื่อมต่อกับ YouTube เมื่อคุณกดยืนยันเล่นเท่านั้น</p>
+</div></section>
+
+<section class="sec" id="free"><div class="wrap">
+  <span class="eyebrow">ฟรีก่อนจ้าง</span>
+  <h2>ยังไม่แน่ใจ<span class="thin"> ก็ทักมาก่อนได้</span></h2>
+  <div class="free">
+    <div><b>คุยและแนะนำแพ็กเกจ</b><span>เล่าสถานการณ์มา ดิฉันบอกได้ว่าควรเริ่มที่บริการไหน</span></div>
+    <div><b>ประเมินขอบเขตและราคา</b><span>สำหรับ ISO 27001, Internal Audit และ อช.3 / อว.3</span></div>
+    <div><b>ตัวอย่างสไลด์อบรม</b><span>พร้อมใบเสนอราคา เอาไปเสนอหัวหน้าได้เลย</span></div>
+    <div><b>เซ็น NDA ก่อนเริ่มงาน</b><span>ข้อมูลบริษัทคุณจะถูกเก็บเป็นความลับ</span></div>
+  </div>
+</div></section>
+
+<section class="sec about" id="about"><div class="wrap split">
+  <div class="portrait"><img src="assets/img/portrait-placeholder.svg" alt="" width="400" height="500"></div>
+  <div>
+    <span class="eyebrow">เกี่ยวกับ</span>
+    <h2>นภณัฐ พุ่มแก้ว</h2>
+    <p class="lead">ที่ปรึกษาด้าน GRC, Cybersecurity และ Data Privacy ประสบการณ์มากกว่า 10 ปี ทั้งงานตรวจสอบระบบสารสนเทศ วางระบบ ISO/IEC 27001 การคุ้มครองข้อมูลส่วนบุคคล และวิทยากรอบรมให้องค์กร ให้บริการในนามบุคคลธรรมดา</p>
+    <div class="certs" aria-label="ใบรับรองวิชาชีพ"><span>CISA</span><span>CISM</span><span>CISSP</span><span>IRCA ISO/IEC 27001 Lead Auditor</span><span>PECB ISO/IEC 27001 Lead Implementer</span><span>PECB CDPO</span><span>PECB ISO/IEC 27701</span><span>IAPP CIPT</span><span>CCSK</span><span>CDMP</span><span>PECB Certified Trainer</span></div>
+    <div class="ref"><b>ผลงานด้านประกันภัย (ไม่เปิดเผยชื่อลูกค้า)</b><br>บริษัทประกันวินาศภัย (บริษัทมหาชน): ตรวจสอบระบบเทคโนโลยีสารสนเทศเพื่อประกอบแบบ อว. ตามเกณฑ์การบริหารความเสี่ยงด้านเทคโนโลยีสารสนเทศของ คปภ.</div>
+  </div>
+</div></section>
+
+{% if site.posts.size > 0 %}
+<section class="sec" id="articles"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">บทความ</span><h2>อ่าน<span class="thin">เพิ่มเติม</span></h2></div><a class="btn btn-line" href="blog/">บทความทั้งหมด</a></div>
+  {% assign months = "ม.ค.,ก.พ.,มี.ค.,เม.ย.,พ.ค.,มิ.ย.,ก.ค.,ส.ค.,ก.ย.,ต.ค.,พ.ย.,ธ.ค." | split: "," %}
+  <div class="posts">
+  {% for post in site.posts limit:3 %}
+    {% assign mi = post.date | date: "%-m" | minus: 1 %}
+    {% assign by = post.date | date: "%Y" | plus: 543 %}
+    <a class="post" href="{{ post.url | relative_url }}"><small>{{ post.date | date: "%-d" }} {{ months[mi] }} {{ by }}</small><b>{{ post.title }}</b><small>{{ post.description | strip_html | truncate: 110 }}</small></a>
+  {% endfor %}
+  </div>
+</div></section>
+{% endif %}
+
+<section class="sec" id="contact"><div class="wrap">
+  <div class="cta-band">
+    <div><h2>มีเรื่องอยากถาม<span class="thin"> ทักมาได้เลย</span></h2><p>คุยใน Fastwork ได้ทุกบริการ ไม่มีค่าใช้จ่าย ดิฉันตอบภายใน 1 วันทำการ</p></div>
+    <div><a class="btn btn-gold js-fw" href="#contact">ทักแชทใน Fastwork</a></div>
   </div>
 </div></section>
 
 <footer><div class="wrap">
-  <span>© <span id="yr"></span> SecureStart โดย นภณัฐ พุ่มแก้ว (บุคคลธรรมดา)</span>
-  <span><a href="privacy.html">นโยบายความเป็นส่วนตัว</a> · เว็บไซต์นี้ไม่ใช้คุกกี้</span>
+  <div class="cols">
+    <div><a class="brand" href="#top"><img src="assets/img/logo.png" alt="" width="34" height="34">SecureStart</a><p>ที่ปรึกษา PDPA, Cybersecurity และ ISO/IEC 27001 สำหรับธุรกิจไทย</p></div>
+    <div><h4>เมนู</h4><a href="#services">บริการ</a><a href="#shorts">คลิป</a><a href="blog/">บทความ</a><a href="#about">เกี่ยวกับ</a></div>
+    <div><h4>ช่องทาง</h4><a class="js-fw" href="#contact">Fastwork</a><a href="https://www.youtube.com/@SecureStartTH" target="_blank" rel="noopener noreferrer">YouTube</a><a href="feed.xml">RSS บทความ</a></div>
+  </div>
+  <div class="legal"><span>© <span id="yr">2569</span> SecureStart โดย นภณัฐ พุ่มแก้ว (บุคคลธรรมดา)</span><span><a href="privacy.html">นโยบายความเป็นส่วนตัว</a></span></div>
 </div></footer>
 
-<script>
-{
-/* ===== ตั้งค่า: แก้ 2 บรรทัดนี้ก่อนขึ้นเว็บจริง ===== */
-const FASTWORK = 'https://fastwork.co/user/jshdgcw1';   // ใส่ลิงก์หน้าโปรไฟล์ Fastwork ของคุณ
-const EMAIL = 'noppanat.ph@gmail.com';                          // ใส่อีเมล เช่น hello@yourdomain.com (เว้นว่าง = ไม่แสดง)
-
-const groups = [
-  {tag:'ธุรกิจ SME', title:'ร้านค้าและบริษัทขนาดเล็ก', desc:'ไม่มีทีม IT ก็เริ่มได้', items:[
-    {n:'เอกสาร PDPA สำหรับร้าน SME', d:'Privacy Policy, แบบขอความยินยอม, Cookie Policy และแบบคำขอใช้สิทธิ ปรับให้ตรงธุรกิจจริง', p:'เริ่มต้น ฿3,900', f:'เช็กเว็บฟรี'},
-    {n:'SecureStart for SME', d:'เช็กจุดเสี่ยงข้อมูลรั่วและโดนแฮก พร้อมแผนแก้ไขที่ทำตามได้ทันที', p:'เริ่มต้น ฿3,900', f:'เช็กฟรี 10 ข้อ'},
-    {n:'กันมิจฉาชีพปลอมอีเมลบริษัท', d:'ตรวจการตั้งค่า Microsoft 365 / Google Workspace พร้อมคู่มือแก้ไขทีละข้อ', p:'เริ่มต้น ฿3,900', f:'เช็กอีเมลฟรี'}]},
-  {tag:'องค์กร', title:'บริษัทที่ต้องการมาตรฐาน', desc:'วางระบบ ตรวจ และอบรม', items:[
-    {n:'ที่ปรึกษา ISO/IEC 27001:2022', d:'ตั้งแต่ Gap Analysis จนถึงเตรียมพร้อมรับการตรวจรับรอง', p:'เริ่มต้น ฿2,500', f:'ประเมินฟรี 10 ข้อ'},
-    {n:'Internal Audit ISO/IEC 27001', d:'ตรวจภายในก่อนหน่วยรับรองเข้าตรวจ รายงานแยก Major, Minor และ OFI', p:'สอบถามราคา', f:'ตัวอย่าง Audit Plan'},
-    {n:'ประเมินความพร้อมไซเบอร์ NIST CSF 2.0', d:'รู้ระดับความพร้อมของ IT และ OT พร้อม Roadmap การลงทุน', p:'เริ่มต้น ฿45,000', f:'ตัวอย่างรายงาน'},
-    {n:'อบรม PDPA, Cybersecurity และ AI Governance', d:'ใช้ตัวอย่างจริงในไทย ทั้งออนไลน์และที่บริษัท พร้อม e-Certificate', p:'เริ่มต้น ฿5,000', f:'แบบทดสอบฟรี'}]},
-  {tag:'ประกันภัย', title:'บริษัทประกัน นายหน้า ตัวแทน', desc:'ระบบเสนอขายประกันออนไลน์', items:[
-    {n:'Pre-audit ก่อนตรวจรับรอง', d:'รู้ว่าระบบและเอกสารยังขาดอะไร ก่อนตรวจจริง หักค่าบริการเมื่อจ้างตรวจภายใน 60 วัน', p:'เริ่มต้น ฿30,000', f:'รายการเอกสารฟรี'},
-    {n:'ตรวจรับรอง อช.3 / อว.3 สำหรับนายหน้า / ตัวแทน', d:'ตรวจตามเกณฑ์ระดับเคร่งครัด ออกหนังสือรับรองเมื่อผ่านเกณฑ์ ตรวจซ้ำฟรี 1 ครั้ง', p:'เริ่มต้น ฿100,000', f:''},
-    {n:'ตรวจรับรอง อช.3 / อว.3 สำหรับบริษัทประกันภัย', d:'รวม Control walkthrough สรุปผู้บริหาร และนำเสนอผลต่อผู้บริหาร', p:'เริ่มต้น ฿150,000', f:''}]}
-];
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('groups').innerHTML = groups.map(g => `
-  <article class="grp"><header><span class="tag">${esc(g.tag)}</span><h3>${esc(g.title)}</h3><p>${esc(g.desc)}</p></header>
-  ${g.items.map(i => `<div class="item"><h3>${esc(i.n)}</h3><p>${esc(i.d)}</p>
-    <div class="row"><span class="price">${esc(i.p)}</span>${i.f ? `<span class="free">${esc(i.f)}</span>` : ''}<a class="js-fw" href="#contact">ดูรายละเอียด</a></div></div>`).join('')}
-  </article>`).join('');
-for (const a of document.querySelectorAll('.js-fw')) { a.href = FASTWORK; a.target = '_blank'; a.rel = 'noopener'; }
-if (EMAIL) { const m = document.getElementById('mail'); m.textContent = EMAIL; m.href = 'mailto:' + EMAIL; document.getElementById('mailrow').hidden = false; }
-document.getElementById('yr').textContent = new Date().getFullYear() + 543;
-}
-</script>
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>

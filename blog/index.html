@@ -1,19 +1,28 @@
 ---
 layout: base
 title: บทความ
-description: บทความเรื่องมิจฉาชีพออนไลน์ PDPA และความปลอดภัยไซเบอร์ สำหรับเจ้าของธุรกิจ SME
+description: เรื่อง PDPA ความปลอดภัยไซเบอร์ และมุกมิจฉาชีพ เขียนให้เจ้าของธุรกิจอ่านง่าย ไม่ต้องมีพื้นฐาน IT
 ---
-{% assign months = "มกราคม,กุมภาพันธ์,มีนาคม,เมษายน,พฤษภาคม,มิถุนายน,กรกฎาคม,สิงหาคม,กันยายน,ตุลาคม,พฤศจิกายน,ธันวาคม" | split: "," %}
-<h1>บทความ</h1>
-<p class="meta">เรื่องมิจฉาชีพออนไลน์ PDPA และความปลอดภัยไซเบอร์ เขียนให้เจ้าของธุรกิจอ่านเข้าใจและทำตามได้</p>
-<ul class="list">
+{% assign months = "ม.ค.,ก.พ.,มี.ค.,เม.ย.,พ.ค.,มิ.ย.,ก.ค.,ส.ค.,ก.ย.,ต.ค.,พ.ย.,ธ.ค." | split: "," %}
+<header class="blog-hero"><div class="wrap">
+  <span class="eyebrow">บทความ</span>
+  <h1>รู้ทันภัยไซเบอร์<span class="thin"> ฉบับเจ้าของธุรกิจ</span></h1>
+  <p class="lead">อ่านจบในไม่กี่นาที เอาไปใช้กับร้านได้เลย ไม่ต้องมีพื้นฐาน IT</p>
+</div></header>
+<section class="wrap blog-grid">
 {% for post in site.posts %}
   {% assign mi = post.date | date: "%-m" | minus: 1 %}
   {% assign by = post.date | date: "%Y" | plus: 543 %}
-  <li>
-    <a class="t" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-    <p>{{ post.date | date: "%-d" }} {{ months[mi] }} {{ by }}</p>
-    <p>{{ post.description | default: post.excerpt | strip_html | truncate: 160 }}</p>
-  </li>
+  {% assign chars = post.content | strip_html | size %}
+  {% assign mins = chars | divided_by: 900 | floor | plus: 1 %}
+  <a class="bcard{% if forloop.first %} lead-card{% endif %}" href="{{ post.url | relative_url }}">
+    <div class="bthumb">{% if post.image %}<img src="{{ post.image | relative_url }}" alt="" loading="lazy">{% endif %}</div>
+    <div class="btext">
+      {% if post.category %}<span class="chip">{{ post.category }}</span>{% endif %}
+      <b>{{ post.title }}</b>
+      <p>{{ post.description }}</p>
+      <small>{{ post.date | date: "%-d" }} {{ months[mi] }} {{ by }} · อ่าน {{ mins }} นาที</small>
+    </div>
+  </a>
 {% endfor %}
-</ul>
+</section>

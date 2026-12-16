@@ -1,16 +1,27 @@
 title: SecureStart
-description: ที่ปรึกษา PDPA, Cybersecurity, ISO/IEC 27001 และผู้ตรวจสอบอิสระ อช.3 / อว.3 สำหรับธุรกิจไทย
+description: ที่ปรึกษา PDPA, Cybersecurity และ ISO/IEC 27001 สำหรับธุรกิจไทย โดย นภณัฐ พุ่มแก้ว
 lang: th
-author: นภณัฐ พุ่มแก้ว
-url: "https://securestart-hub.github.io"
+url: https://securestart-hub.github.io
 baseurl: ""
-permalink: /blog/:year/:month/:title/
 timezone: Asia/Bangkok
+permalink: /blog/:year/:month/:title/
 markdown: kramdown
+
+# ใส่ลิงก์โปรไฟล์ Fastwork ของคุณที่นี่ที่เดียว ทุกปุ่มบนเว็บจะใช้ลิงก์นี้
+fastwork_url: https://fastwork.co/user/jshdgcw1
+
+# อีเมลสำหรับให้คนขอใช้สิทธิ์ PDPA (แสดงในหน้านโยบาย) เว้นว่างไว้ถ้ายังไม่อยากใส่
+contact_email: "noppanat.ph@gmail.com"
+
+author: นภณัฐ พุ่มแก้ว
+logo: /assets/img/logo.png
+
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap
+
 exclude:
   - README.md
-  - index_original.html
+  - scripts/
+  - .github/

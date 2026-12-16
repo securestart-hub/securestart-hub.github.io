@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="">
+  <defs><radialGradient id="g" cx=".5" cy=".35" r=".6"><stop offset="0" stop-color="#3D7BFF" stop-opacity=".45"/><stop offset="1" stop-color="#3D7BFF" stop-opacity="0"/></radialGradient></defs>
+  <rect width="400" height="500" fill="#0B2A5B"/>
+  <rect width="400" height="500" fill="url(#g)"/>
+  <circle cx="200" cy="190" r="70" fill="#C9A24B" opacity=".9"/>
+  <path d="M80 430c10-80 60-130 120-130s110 50 120 130" fill="#C9A24B" opacity=".9"/>
+  <text x="200" y="478" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#c9d3e6">profile.jpg</text>
+</svg>
