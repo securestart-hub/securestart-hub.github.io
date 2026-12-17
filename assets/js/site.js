@@ -171,3 +171,14 @@
     });
   });
 })();
+
+/* Download page: start the file automatically (same-origin PDF only) */
+(function () {
+  'use strict';
+  var a = document.querySelector('a[data-autodownload]');
+  if (!a) return;
+  var url;
+  try { url = new URL(a.href, window.location.href); } catch (e) { return; }
+  if (url.origin !== window.location.origin || !/\.pdf$/i.test(url.pathname)) return;
+  setTimeout(function () { a.click(); }, 900);
+})();

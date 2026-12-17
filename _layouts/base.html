@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="fastwork-url" content="{{ site.fastwork_url }}">
 {% seo %}
 {% feed_meta %}
 <link rel="icon" href="{{ '/assets/img/favicon.png' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+{% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
+{% include analytics.html %}
 </head>
 <body>
 <nav class="nav" aria-label="เมนูหลัก"><div class="wrap">
   <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/logo.png' | relative_url }}" alt="" width="34" height="34">SecureStart</a>
-  <div class="links"><a href="{{ '/#services' | relative_url }}">บริการ</a><a href="{{ '/#shorts' | relative_url }}">คลิป</a><a href="{{ '/blog/' | relative_url }}">บทความ</a><a href="{{ '/#about' | relative_url }}">เกี่ยวกับ</a></div>
+  <div class="links"><a href="{{ '/#services' | relative_url }}">บริการ</a><a href="{{ '/#shorts' | relative_url }}">คลิป</a><a href="{{ '/blog/' | relative_url }}">บทความ</a><a href="{{ '/download/' | relative_url }}">คู่มือฟรี</a><a href="{{ '/#about' | relative_url }}">เกี่ยวกับ</a></div>
   <a class="btn btn-gold js-fw" href="{{ '/#contact' | relative_url }}">ทักแชท</a>
 </div></nav>
 <main>
@@ -23,7 +25,7 @@
 <footer><div class="wrap">
   <div class="cols">
     <div><a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/logo.png' | relative_url }}" alt="" width="34" height="34">SecureStart</a><p>ที่ปรึกษา PDPA, Cybersecurity และ ISO/IEC 27001 สำหรับธุรกิจไทย</p></div>
-    <div><h4>เมนู</h4><a href="{{ '/#services' | relative_url }}">บริการ</a><a href="{{ '/blog/' | relative_url }}">บทความ</a><a href="{{ '/#about' | relative_url }}">เกี่ยวกับ</a></div>
+    <div><h4>เมนู</h4><a href="{{ '/#services' | relative_url }}">บริการ</a><a href="{{ '/blog/' | relative_url }}">บทความ</a><a href="{{ '/download/' | relative_url }}">คู่มือฟรี</a><a href="{{ '/#about' | relative_url }}">เกี่ยวกับ</a></div>
     <div><h4>ช่องทาง</h4><a class="js-fw" href="{{ '/#contact' | relative_url }}">Fastwork</a><a href="https://www.youtube.com/@SecureStartTH" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.tiktok.com/@securestartth" target="_blank" rel="noopener noreferrer">TikTok</a><a href="{{ '/feed.xml' | relative_url }}">RSS บทความ</a></div>
   </div>
   <div class="legal"><span>© <span id="yr">2569</span> SecureStart โดย นภณัฐ พุ่มแก้ว (บุคคลธรรมดา)</span><span><a href="{{ '/privacy.html' | relative_url }}">นโยบายความเป็นส่วนตัว</a></span></div>

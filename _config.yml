@@ -11,6 +11,9 @@ markdown: kramdown
 fastwork_url: https://fastwork.co/user/jshdgcw1
 
 # อีเมลสำหรับให้คนขอใช้สิทธิ์ PDPA (แสดงในหน้านโยบาย) เว้นว่างไว้ถ้ายังไม่อยากใส่
+# Cloudflare Web Analytics (นับคนเข้าเว็บแบบไม่ใช้คุกกี้) เว้นว่างเพื่อปิด
+cf_analytics_token: "7efef17b3d564845b217e84a248a2af9"
+
 contact_email: "noppanat.ph@gmail.com"
 
 author: นภณัฐ พุ่มแก้ว
