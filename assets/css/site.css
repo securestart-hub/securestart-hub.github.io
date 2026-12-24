@@ -58,7 +58,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .hero-text::before{content:"";position:absolute;left:-28px;top:8px;bottom:8px;width:1px;background:linear-gradient(#5fb8ff,transparent)}
 .hero h1{font-size:clamp(34px,4.8vw,60px);line-height:1.15}
 .hero h1 .gold{color:var(--gold-2)}
-.nw{white-space:nowrap}
+th-nw{white-space:nowrap}
 .hero .lead{color:#c9d3e6;font-size:19px}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14)}
@@ -366,3 +366,4 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);margin-top:32px;padding-
 .post-body .vs .real b::before{content:none}
 .fig a{display:block;cursor:zoom-in}
 @media(max-width:640px){.fig figcaption::after{content:" · แตะรูปเพื่อดูภาพใหญ่";color:#8a96ab}}
+th-nw{white-space:nowrap}

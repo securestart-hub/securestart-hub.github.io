@@ -182,3 +182,47 @@
   if (url.origin !== window.location.origin || !/\.pdf$/i.test(url.pathname)) return;
   setTimeout(function () { a.click(); }, 900);
 })();
+
+/* Thai line breaking: browsers split Thai compound words at dictionary boundaries
+   (e.g. "รั่ว|ไหล"). Words in KEEP are wrapped in <th-nw> (white-space:nowrap)
+   so they always stay on one line. Only text nodes are touched; text stays the same,
+   so search engines and copy-paste see the original words. Add new words to KEEP. */
+(function () {
+  'use strict';
+  var KEEP = ['รั่วไหล','มิจฉาชีพ','ประกันภัย','วินาศภัย','ประกันชีวิต','ปลอดภัย','มั่นคง','ความเสี่ยง',
+    'เทคโนโลยี','สารสนเทศ','ผู้ให้บริการ','ผู้ตรวจ','อิสระ','กรมธรรม์','ตรวจสอบ','ตรวจรับรอง','ยืนยันตัวตน',
+    'ช่องโหว่','ทดสอบ','กู้คืน','ปัญญาประดิษฐ์','ธรรมาภิบาล','ลายลักษณ์อักษร','นายหน้า','ตัวแทน',
+    'ความยินยอม','ล่วงหน้า','หลักฐาน','ขอบเขต','ค่าใช้จ่าย','ออนไลน์','แพลตฟอร์ม','รหัสผ่าน','แอดมิน',
+    'เรียกค่าไถ่','เลียนแบบ','คณะกรรมการ','ผู้บริหาร','หลักเกณฑ์','กำกับดูแล','บริหารจัดการ','ใบรับรอง',
+    'ความเห็นชอบ','ผู้เชี่ยวชาญ','อินเทอร์เน็ต','ข้อผิดพลาด','เปลี่ยนแปลง','นัยสำคัญ','บัตรประชาชน',
+    'ทะเบียนรถ','เบอร์โทร','คุ้มครอง','ชำระเงิน','ข้อมูลส่วนบุคคล','เจ้าของข้อมูล','ไซเบอร์','ประเมิน',
+    'ผู้ใช้งาน','ความเป็นส่วนตัว','ลูกค้า','สมาชิก','คุกกี้','โฆษณา','หลอกลวง','เอกสาร','ตรวจสภาพ'];
+  KEEP.sort(function (a, b) { return b.length - a.length; });
+  var re = new RegExp(KEEP.join('|'), 'g');
+  var root = document.querySelector('main') || document.body;
+  var skip = /^(SCRIPT|STYLE|CODE|PRE|TEXTAREA|INPUT|SELECT|OPTION)$/;
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: function (n) {
+      if (!n.nodeValue || !/[\u0E00-\u0E7F]/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+      for (var p = n.parentNode; p && p !== root; p = p.parentNode) {
+        if (skip.test(p.nodeName) || p.nodeName === 'TH-NW') return NodeFilter.FILTER_REJECT;
+      }
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  var nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(function (n) {
+    var t = n.nodeValue; re.lastIndex = 0;
+    if (!re.test(t)) return;
+    re.lastIndex = 0;
+    var frag = document.createDocumentFragment(), last = 0, m;
+    while ((m = re.exec(t))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(t.slice(last, m.index)));
+      var s = document.createElement('th-nw'); s.textContent = m[0];
+      frag.appendChild(s); last = m.index + m[0].length;
+    }
+    if (last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+    n.parentNode.replaceChild(frag, n);
+  });
+})();
