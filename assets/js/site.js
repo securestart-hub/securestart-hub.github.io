@@ -196,7 +196,7 @@
     'เรียกค่าไถ่','เลียนแบบ','คณะกรรมการ','ผู้บริหาร','หลักเกณฑ์','กำกับดูแล','บริหารจัดการ','ใบรับรอง',
     'ความเห็นชอบ','ผู้เชี่ยวชาญ','อินเทอร์เน็ต','ข้อผิดพลาด','เปลี่ยนแปลง','นัยสำคัญ','บัตรประชาชน',
     'ทะเบียนรถ','เบอร์โทร','คุ้มครอง','ชำระเงิน','ข้อมูลส่วนบุคคล','เจ้าของข้อมูล','ไซเบอร์','ประเมิน',
-    'ผู้ใช้งาน','ความเป็นส่วนตัว','ลูกค้า','สมาชิก','คุกกี้','โฆษณา','หลอกลวง','เอกสาร','ตรวจสภาพ'];
+    'ผู้ใช้งาน','ความเป็นส่วนตัว','ลูกค้า','สมาชิก','คุกกี้','โฆษณา','หลอกลวง','เอกสาร','ตรวจสภาพ','ซัพพลายเออร์','เซิร์ฟเวอร์','มาตรฐาน','ประสิทธิภาพ','ประสิทธิผล','แอปพลิเคชัน','ศูนย์ข้อมูล','ตรวจติดตาม','ข้อกำหนด','ฝ่ายบริหาร','ฝ่ายบุคคล','หน่วยรับรอง','มาตรการ'];
   KEEP.sort(function (a, b) { return b.length - a.length; });
   var re = new RegExp(KEEP.join('|'), 'g');
   var root = document.querySelector('main') || document.body;
@@ -207,6 +207,10 @@
       for (var p = n.parentNode; p && p !== root; p = p.parentNode) {
         if (skip.test(p.nodeName) || p.nodeName === 'TH-NW') return NodeFilter.FILTER_REJECT;
       }
+      // In flex/grid containers each text run becomes its own item, so a wrapper
+      // would add gaps; skip those (their text is usually short labels anyway).
+      var d = window.getComputedStyle(n.parentNode).display;
+      if (/flex|grid/.test(d)) return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
     }
   });
