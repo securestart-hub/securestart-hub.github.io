@@ -367,3 +367,4 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);margin-top:32px;padding-
 .fig a{display:block;cursor:zoom-in}
 @media(max-width:640px){.fig figcaption::after{content:" · แตะรูปเพื่อดูภาพใหญ่";color:#8a96ab}}
 th-nw{white-space:nowrap}
+.post-body .inline-cta ul{color:#dde5f2;margin:6px 0 14px;padding-left:1.3em}.post-body .inline-cta li{margin:4px 0;line-height:1.55}
